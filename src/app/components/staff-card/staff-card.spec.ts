@@ -12,6 +12,10 @@ describe('StaffCard', () => {
 
     fixture = TestBed.createComponent(StaffCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('staff', {
+      id: 1, name: 'Dr. Test', department: 'Engineering', role: 'Professor',
+      bio: 'Teaches things.', quote: 'Keep learning.', photo: 'test.jpg', featured: false,
+    });
     await fixture.whenStable();
   });
 
