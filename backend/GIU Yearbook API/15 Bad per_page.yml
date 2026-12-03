@@ -1,0 +1,30 @@
+info:
+  name: 15 Bad per_page
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: "{{baseUrl}}/students?per_page=500"
+  params:
+    - name: per_page
+      value: "500"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("422 and an errors object", function () {
+          expect(res.getStatus()).to.equal(422);
+          expect(res.getBody().errors).to.be.an("object");
+          expect(res.getBody().errors).to.have.property("per_page");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

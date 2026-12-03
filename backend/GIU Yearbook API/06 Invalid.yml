@@ -1,0 +1,28 @@
+info:
+  name: 06 Invalid
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/students"
+  body:
+    type: json
+    data: "{}"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("422: an empty body is the client's mistake, not a crash", function () {
+          expect(res.getStatus()).to.equal(422);
+          expect(res.getBody().errors).to.have.all.keys("name", "faculty", "classYear", "quote");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,32 @@
+info:
+  name: 17 Upload a text file
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{baseUrl}}/students/{{studentId}}/photo"
+  body:
+    type: multipart-form
+    data:
+      - name: photo
+        type: file
+        value:
+          - c:\Users\yassi\WebProg\GIU-Yearbook-lab8\backend\GIU Yearbook API\test.txt
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("422: a text file is not an image", function () {
+          expect(res.getStatus()).to.equal(422);
+          expect(res.getBody().errors).to.have.property("photo");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

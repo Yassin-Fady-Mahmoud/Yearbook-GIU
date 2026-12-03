@@ -1,0 +1,43 @@
+info:
+  name: 02 Create
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/students"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hana Mostafa",
+        "faculty": "Design",
+        "classYear": 2028,
+        "quote": "Make it beautiful."
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("201 Created", function () {
+          expect(res.getStatus()).to.equal(201);
+        });
+
+        test("returns the new student with an id", function () {
+          const body = req.getBody();
+          const sent = typeof body === "string" ? JSON.parse(body) : body;
+          const student = res.getBody().data;
+
+          expect(student.id).to.be.a("number");
+          expect(student.name).to.eql(sent.name);
+          bru.setVar("studentId", student.id); // the next requests use it
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

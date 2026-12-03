@@ -1,0 +1,36 @@
+info:
+  name: 10 Search
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{baseUrl}}/students?search=maya"
+  params:
+    - name: search
+      value: maya
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200 OK", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("every name contains 'maya' (any letter case)", function () {
+          const data = res.getBody().data;
+          expect(data.length).to.be.at.least(1);
+          data.forEach(function (s) {
+            expect(s.name.toLowerCase()).to.include("maya");
+          });
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

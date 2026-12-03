@@ -1,0 +1,35 @@
+info:
+  name: 16 Upload photo
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{baseUrl}}/students/{{studentId}}/photo"
+  body:
+    type: multipart-form
+    data:
+      - name: photo
+        type: file
+        value:
+          - c:\Users\yassi\WebProg\GIU-Yearbook-lab8\backend\GIU Yearbook API\dewdwd.jpg
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200 OK", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("data.photo starts with https://res.cloudinary.com/", function () {
+          expect(res.getBody().data.photo).to.match(/^https:\/\/res\.cloudinary\.com\//);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

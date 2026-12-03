@@ -1,0 +1,41 @@
+info:
+  name: 04 Replace
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/students/{{studentId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Hana Mostafa Ali",
+        "faculty": "Business",
+        "classYear": 2029,
+        "quote": "Replaced with PUT."
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200 OK", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("the three values changed", function () {
+          const student = res.getBody().data;
+          expect(student.name).to.equal("Hana Mostafa Ali");
+          expect(student.faculty).to.equal("Business");
+          expect(student.classYear).to.equal(2029);
+          bru.setVar("replacedName", student.name); // request 05 checks it
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

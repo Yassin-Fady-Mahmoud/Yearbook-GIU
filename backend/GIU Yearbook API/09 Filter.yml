@@ -1,0 +1,39 @@
+info:
+  name: 09 Filter
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{baseUrl}}/students?faculty=Design&per_page=50"
+  params:
+    - name: faculty
+      value: Design
+      type: query
+    - name: per_page
+      value: "50"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200 OK", function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+        test("at least one student, every one in Design", function () {
+          const data = res.getBody().data;
+          expect(data.length).to.be.at.least(1);
+          data.forEach(function (s) {
+            expect(s.faculty).to.equal("Design");
+          });
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
